@@ -1,0 +1,30 @@
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.credentials
+*.secret
+
+# Oracle exports and database files
+*.dmp
+*.dbf
+*.ctl
+*.log
+
+# SQL Developer workspace files
+*.sws
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+.vscode/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp

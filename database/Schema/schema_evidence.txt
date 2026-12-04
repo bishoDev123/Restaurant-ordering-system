@@ -25,25 +25,8 @@ SQL> CREATE TABLE MenuItems (
  13          CHECK (IsAvailable IN (0, 1))
  14  );
 
-Error starting at line : 4 File @ C:\College material\Database 2\Project\Code\database\Schema\01_create_tables.sql
-In command -
-CREATE TABLE MenuItems (
-    ItemID       NUMBER(10)
-        CONSTRAINT PK_MenuItems PRIMARY KEY,
-    Name         VARCHAR2(100) NOT NULL,
-    Category     VARCHAR2(50)  NOT NULL,
-    Price        NUMBER(10,2)  NOT NULL,
-    IsAvailable  NUMBER(1)     DEFAULT 1 NOT NULL,
+Table MENUITEMS created.
 
-    CONSTRAINT CK_MenuItems_Price
-        CHECK (Price > 0),
-
-    CONSTRAINT CK_MenuItems_Available
-        CHECK (IsAvailable IN (0, 1))
-)
-Error report -
-ORA-00955: name is already used by an existing object
-Help: https://docs.oracle.com/error-help/db/ora-00955/
 SQL> 
 SQL> CREATE TABLE Customers (
   2      CustomerID  NUMBER(10)
@@ -54,19 +37,8 @@ SQL> CREATE TABLE Customers (
   7      CONSTRAINT UQ_Customers_Phone UNIQUE (Phone)
   8  );
 
-Error starting at line : 19 File @ C:\College material\Database 2\Project\Code\database\Schema\01_create_tables.sql
-In command -
-CREATE TABLE Customers (
-    CustomerID  NUMBER(10)
-        CONSTRAINT PK_Customers PRIMARY KEY,
-    Name        VARCHAR2(100) NOT NULL,
-    Phone       VARCHAR2(20)  NOT NULL,
+Table CUSTOMERS created.
 
-    CONSTRAINT UQ_Customers_Phone UNIQUE (Phone)
-)
-Error report -
-ORA-00955: name is already used by an existing object
-Help: https://docs.oracle.com/error-help/db/ora-00955/
 SQL> 
 SQL> CREATE TABLE Orders (
   2      OrderID     NUMBER(10)
@@ -94,36 +66,8 @@ SQL> CREATE TABLE Orders (
  24          CHECK (Status IN ('PLACED', 'SERVED', 'CANCELLED'))
  25  );
 
-Error starting at line : 28 File @ C:\College material\Database 2\Project\Code\database\Schema\01_create_tables.sql
-In command -
-CREATE TABLE Orders (
-    OrderID     NUMBER(10)
-        CONSTRAINT PK_Orders PRIMARY KEY,
-    ItemID      NUMBER(10) NOT NULL,
-    CustomerID  NUMBER(10) NOT NULL,
-    OrderDate   DATE DEFAULT SYSDATE NOT NULL,
-    Quantity    NUMBER(5) NOT NULL,
-    Total       NUMBER(12,2) NOT NULL,
-    Status      VARCHAR2(20) DEFAULT 'PLACED' NOT NULL,
+Table ORDERS created.
 
-    CONSTRAINT FK_Orders_MenuItems
-        FOREIGN KEY (ItemID) REFERENCES MenuItems(ItemID),
-
-    CONSTRAINT FK_Orders_Customers
-        FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID),
-
-    CONSTRAINT CK_Orders_Quantity
-        CHECK (Quantity > 0),
-
-    CONSTRAINT CK_Orders_Total
-        CHECK (Total >= 0),
-
-    CONSTRAINT CK_Orders_Status
-        CHECK (Status IN ('PLACED', 'SERVED', 'CANCELLED'))
-)
-Error report -
-ORA-00955: name is already used by an existing object
-Help: https://docs.oracle.com/error-help/db/ora-00955/
 SQL> 
 SQL> CREATE TABLE Orders_LOG (
   2      LogID       NUMBER(10)
@@ -136,38 +80,17 @@ SQL> CREATE TABLE Orders_LOG (
   9          CHECK (ActionType IN ('INSERT', 'UPDATE'))
  10  );
 
-Error starting at line : 54 File @ C:\College material\Database 2\Project\Code\database\Schema\01_create_tables.sql
-In command -
-CREATE TABLE Orders_LOG (
-    LogID       NUMBER(10)
-        CONSTRAINT PK_Orders_LOG PRIMARY KEY,
-    OrderID     NUMBER(10) NOT NULL,
-    ActionType  VARCHAR2(10) NOT NULL,
-    ActionTime  TIMESTAMP DEFAULT SYSTIMESTAMP NOT NULL,
+Table ORDERS_LOG created.
 
-    CONSTRAINT CK_Orders_LOG_Action
-        CHECK (ActionType IN ('INSERT', 'UPDATE'))
-)
-Error report -
-ORA-00955: name is already used by an existing object
-Help: https://docs.oracle.com/error-help/db/ora-00955/
 SQL> 
 SQL> CREATE INDEX IX_Orders_ItemID ON Orders(ItemID);
 
-Error starting at line : 65 File @ C:\College material\Database 2\Project\Code\database\Schema\01_create_tables.sql
-In command -
-CREATE INDEX IX_Orders_ItemID ON Orders(ItemID)
-Error report -
-ORA-00955: name is already used by an existing object
-Help: https://docs.oracle.com/error-help/db/ora-00955/
+Index IX_ORDERS_ITEMID created.
+
 SQL> CREATE INDEX IX_Orders_CustomerID ON Orders(CustomerID);
 
-Error starting at line : 66 File @ C:\College material\Database 2\Project\Code\database\Schema\01_create_tables.sql
-In command -
-CREATE INDEX IX_Orders_CustomerID ON Orders(CustomerID)
-Error report -
-ORA-00955: name is already used by an existing object
-Help: https://docs.oracle.com/error-help/db/ora-00955/
+Index IX_ORDERS_CUSTOMERID created.
+
 SQL> 
 SQL> PROMPT Tables and indexes created successfully.
 Tables and indexes created successfully.
@@ -183,46 +106,26 @@ SQL> @02_create_sequences.sql
 SQL> CREATE SEQUENCE SEQ_MENUITEMS
   2      START WITH 6 INCREMENT BY 1 NOCACHE NOCYCLE;
 
-Error starting at line : 1 File @ C:\College material\Database 2\Project\Code\database\Schema\02_create_sequences.sql
-In command -
-CREATE SEQUENCE SEQ_MENUITEMS
-    START WITH 6 INCREMENT BY 1 NOCACHE NOCYCLE
-Error report -
-ORA-00955: name is already used by an existing object
-Help: https://docs.oracle.com/error-help/db/ora-00955/
+Sequence SEQ_MENUITEMS created.
+
 SQL> 
 SQL> CREATE SEQUENCE SEQ_CUSTOMERS
   2      START WITH 6 INCREMENT BY 1 NOCACHE NOCYCLE;
 
-Error starting at line : 4 File @ C:\College material\Database 2\Project\Code\database\Schema\02_create_sequences.sql
-In command -
-CREATE SEQUENCE SEQ_CUSTOMERS
-    START WITH 6 INCREMENT BY 1 NOCACHE NOCYCLE
-Error report -
-ORA-00955: name is already used by an existing object
-Help: https://docs.oracle.com/error-help/db/ora-00955/
+Sequence SEQ_CUSTOMERS created.
+
 SQL> 
 SQL> CREATE SEQUENCE SEQ_ORDERS
   2      START WITH 6 INCREMENT BY 1 NOCACHE NOCYCLE;
 
-Error starting at line : 7 File @ C:\College material\Database 2\Project\Code\database\Schema\02_create_sequences.sql
-In command -
-CREATE SEQUENCE SEQ_ORDERS
-    START WITH 6 INCREMENT BY 1 NOCACHE NOCYCLE
-Error report -
-ORA-00955: name is already used by an existing object
-Help: https://docs.oracle.com/error-help/db/ora-00955/
+Sequence SEQ_ORDERS created.
+
 SQL> 
 SQL> CREATE SEQUENCE SEQ_ORDERS_LOG
   2      START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE;
 
-Error starting at line : 10 File @ C:\College material\Database 2\Project\Code\database\Schema\02_create_sequences.sql
-In command -
-CREATE SEQUENCE SEQ_ORDERS_LOG
-    START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE
-Error report -
-ORA-00955: name is already used by an existing object
-Help: https://docs.oracle.com/error-help/db/ora-00955/
+Sequence SEQ_ORDERS_LOG created.
+
 SQL> 
 SQL> PROMPT Sequences created successfully.
 Sequences created successfully.
@@ -238,122 +141,62 @@ SQL> @03_insert_reference_data.sql
 SQL> INSERT INTO MenuItems (ItemID, Name, Category, Price, IsAvailable)
   2  VALUES (1, 'Classic Burger', 'Burgers', 120.00, 1);
 
-Error starting at line : 1 File @ C:\College material\Database 2\Project\Code\database\Schema\03_insert_reference_data.sql
-In command -
-INSERT INTO MenuItems (ItemID, Name, Category, Price, IsAvailable)
-VALUES (1, 'Classic Burger', 'Burgers', 120.00, 1)
-Error report -
-ORA-00001: unique constraint (SYSTEM.PK_MENUITEMS) violated on table SYSTEM.MENUITEMS columns (ITEMID)
-ORA-03301: (ORA-00001 details) row with column values (ITEMID:1) already exists
-Help: https://docs.oracle.com/error-help/db/ora-00001/
+1 row inserted.
+
 SQL> 
 SQL> INSERT INTO MenuItems (ItemID, Name, Category, Price, IsAvailable)
   2  VALUES (2, 'Cheese Burger', 'Burgers', 145.00, 1);
 
-Error starting at line : 4 File @ C:\College material\Database 2\Project\Code\database\Schema\03_insert_reference_data.sql
-In command -
-INSERT INTO MenuItems (ItemID, Name, Category, Price, IsAvailable)
-VALUES (2, 'Cheese Burger', 'Burgers', 145.00, 1)
-Error report -
-ORA-00001: unique constraint (SYSTEM.PK_MENUITEMS) violated on table SYSTEM.MENUITEMS columns (ITEMID)
-ORA-03301: (ORA-00001 details) row with column values (ITEMID:2) already exists
-Help: https://docs.oracle.com/error-help/db/ora-00001/
+1 row inserted.
+
 SQL> 
 SQL> INSERT INTO MenuItems (ItemID, Name, Category, Price, IsAvailable)
   2  VALUES (3, 'Margherita Pizza', 'Pizza', 180.00, 1);
 
-Error starting at line : 7 File @ C:\College material\Database 2\Project\Code\database\Schema\03_insert_reference_data.sql
-In command -
-INSERT INTO MenuItems (ItemID, Name, Category, Price, IsAvailable)
-VALUES (3, 'Margherita Pizza', 'Pizza', 180.00, 1)
-Error report -
-ORA-00001: unique constraint (SYSTEM.PK_MENUITEMS) violated on table SYSTEM.MENUITEMS columns (ITEMID)
-ORA-03301: (ORA-00001 details) row with column values (ITEMID:3) already exists
-Help: https://docs.oracle.com/error-help/db/ora-00001/
+1 row inserted.
+
 SQL> 
 SQL> INSERT INTO MenuItems (ItemID, Name, Category, Price, IsAvailable)
   2  VALUES (4, 'Chicken Pizza', 'Pizza', 220.00, 1);
 
-Error starting at line : 10 File @ C:\College material\Database 2\Project\Code\database\Schema\03_insert_reference_data.sql
-In command -
-INSERT INTO MenuItems (ItemID, Name, Category, Price, IsAvailable)
-VALUES (4, 'Chicken Pizza', 'Pizza', 220.00, 1)
-Error report -
-ORA-00001: unique constraint (SYSTEM.PK_MENUITEMS) violated on table SYSTEM.MENUITEMS columns (ITEMID)
-ORA-03301: (ORA-00001 details) row with column values (ITEMID:4) already exists
-Help: https://docs.oracle.com/error-help/db/ora-00001/
+1 row inserted.
+
 SQL> 
 SQL> INSERT INTO MenuItems (ItemID, Name, Category, Price, IsAvailable)
   2  VALUES (5, 'Caesar Salad', 'Salads', 95.00, 0);
 
-Error starting at line : 13 File @ C:\College material\Database 2\Project\Code\database\Schema\03_insert_reference_data.sql
-In command -
-INSERT INTO MenuItems (ItemID, Name, Category, Price, IsAvailable)
-VALUES (5, 'Caesar Salad', 'Salads', 95.00, 0)
-Error report -
-ORA-00001: unique constraint (SYSTEM.PK_MENUITEMS) violated on table SYSTEM.MENUITEMS columns (ITEMID)
-ORA-03301: (ORA-00001 details) row with column values (ITEMID:5) already exists
-Help: https://docs.oracle.com/error-help/db/ora-00001/
+1 row inserted.
+
 SQL> 
 SQL> INSERT INTO Customers (CustomerID, Name, Phone)
   2  VALUES (1, 'Ahmed Hassan', '01000000001');
 
-Error starting at line : 16 File @ C:\College material\Database 2\Project\Code\database\Schema\03_insert_reference_data.sql
-In command -
-INSERT INTO Customers (CustomerID, Name, Phone)
-VALUES (1, 'Ahmed Hassan', '01000000001')
-Error report -
-ORA-00001: unique constraint (SYSTEM.PK_CUSTOMERS) violated on table SYSTEM.CUSTOMERS columns (CUSTOMERID)
-ORA-03301: (ORA-00001 details) row with column values (CUSTOMERID:1) already exists
-Help: https://docs.oracle.com/error-help/db/ora-00001/
+1 row inserted.
+
 SQL> 
 SQL> INSERT INTO Customers (CustomerID, Name, Phone)
   2  VALUES (2, 'Mariam Ali', '01000000002');
 
-Error starting at line : 19 File @ C:\College material\Database 2\Project\Code\database\Schema\03_insert_reference_data.sql
-In command -
-INSERT INTO Customers (CustomerID, Name, Phone)
-VALUES (2, 'Mariam Ali', '01000000002')
-Error report -
-ORA-00001: unique constraint (SYSTEM.PK_CUSTOMERS) violated on table SYSTEM.CUSTOMERS columns (CUSTOMERID)
-ORA-03301: (ORA-00001 details) row with column values (CUSTOMERID:2) already exists
-Help: https://docs.oracle.com/error-help/db/ora-00001/
+1 row inserted.
+
 SQL> 
 SQL> INSERT INTO Customers (CustomerID, Name, Phone)
   2  VALUES (3, 'Omar Samir', '01000000003');
 
-Error starting at line : 22 File @ C:\College material\Database 2\Project\Code\database\Schema\03_insert_reference_data.sql
-In command -
-INSERT INTO Customers (CustomerID, Name, Phone)
-VALUES (3, 'Omar Samir', '01000000003')
-Error report -
-ORA-00001: unique constraint (SYSTEM.PK_CUSTOMERS) violated on table SYSTEM.CUSTOMERS columns (CUSTOMERID)
-ORA-03301: (ORA-00001 details) row with column values (CUSTOMERID:3) already exists
-Help: https://docs.oracle.com/error-help/db/ora-00001/
+1 row inserted.
+
 SQL> 
 SQL> INSERT INTO Customers (CustomerID, Name, Phone)
   2  VALUES (4, 'Nour Khaled', '01000000004');
 
-Error starting at line : 25 File @ C:\College material\Database 2\Project\Code\database\Schema\03_insert_reference_data.sql
-In command -
-INSERT INTO Customers (CustomerID, Name, Phone)
-VALUES (4, 'Nour Khaled', '01000000004')
-Error report -
-ORA-00001: unique constraint (SYSTEM.PK_CUSTOMERS) violated on table SYSTEM.CUSTOMERS columns (CUSTOMERID)
-ORA-03301: (ORA-00001 details) row with column values (CUSTOMERID:4) already exists
-Help: https://docs.oracle.com/error-help/db/ora-00001/
+1 row inserted.
+
 SQL> 
 SQL> INSERT INTO Customers (CustomerID, Name, Phone)
   2  VALUES (5, 'Youssef Adel', '01000000005');
 
-Error starting at line : 28 File @ C:\College material\Database 2\Project\Code\database\Schema\03_insert_reference_data.sql
-In command -
-INSERT INTO Customers (CustomerID, Name, Phone)
-VALUES (5, 'Youssef Adel', '01000000005')
-Error report -
-ORA-00001: unique constraint (SYSTEM.PK_CUSTOMERS) violated on table SYSTEM.CUSTOMERS columns (CUSTOMERID)
-ORA-03301: (ORA-00001 details) row with column values (CUSTOMERID:5) already exists
-Help: https://docs.oracle.com/error-help/db/ora-00001/
+1 row inserted.
+
 SQL> 
 SQL> COMMIT;
 
@@ -369,11 +212,11 @@ SQL> SELECT ItemID, Name, Category, Price, IsAvailable
 
     ITEMID NAME                                                                                                 CATEGORY                                                PRICE ISAVAILABLE
 ---------- ---------------------------------------------------------------------------------------------------- -------------------------------------------------- ---------- -----------
-         1 Classic Burger                                                                                      Burgers                                                  120           1
-         2 Cheese Burger                                                                                       Burgers                                                  145           1
-         3 Margherita Pizza                                                                                    Pizza                                                    180           1
-         4 Chicken Pizza                                                                                       Pizza                                                    220           1
-         5 Caesar Salad                                                                                        Salads                                                    95           0
+         1 Classic Burger                                                                                       Burgers                                                   120           1
+         2 Cheese Burger                                                                                        Burgers                                                   145           1
+         3 Margherita Pizza                                                                                     Pizza                                                     180           1
+         4 Chicken Pizza                                                                                        Pizza                                                     220           1
+         5 Caesar Salad                                                                                         Salads                                                     95           0
 
 5 rows selected. 
 
@@ -384,11 +227,11 @@ SQL> SELECT CustomerID, Name, Phone
 
 CUSTOMERID NAME                                                                                                 PHONE               
 ---------- ---------------------------------------------------------------------------------------------------- --------------------
-         1 Ahmed Hassan                                                                                        01000000001        
-         2 Mariam Ali                                                                                          01000000002        
-         3 Omar Samir                                                                                          01000000003        
-         4 Nour Khaled                                                                                         01000000004        
-         5 Youssef Adel                                                                                        01000000005        
+         1 Ahmed Hassan                                                                                         01000000001         
+         2 Mariam Ali                                                                                           01000000002         
+         3 Omar Samir                                                                                           01000000003         
+         4 Nour Khaled                                                                                          01000000004         
+         5 Youssef Adel                                                                                         01000000005         
 
 5 rows selected. 
 
@@ -455,44 +298,12 @@ SQL> SELECT table_name
 
 TABLE_NAME                                                                                                                      
 --------------------------------------------------------------------------------------------------------------------------------
-AQ$_SCHEDULES
 CUSTOMERS
-HELP
 MENUITEMS
-MVIEW$_ADV_AJG
-MVIEW$_ADV_BASETABLE
-MVIEW$_ADV_CLIQUE
-MVIEW$_ADV_ELIGIBLE
-MVIEW$_ADV_EXCEPTIONS
-MVIEW$_ADV_FILTER
-MVIEW$_ADV_FILTERINSTANCE
-MVIEW$_ADV_FJG
-MVIEW$_ADV_GC
-MVIEW$_ADV_INFO
-MVIEW$_ADV_JOURNAL
-MVIEW$_ADV_LEVEL
-MVIEW$_ADV_LOG
-MVIEW$_ADV_OUTPUT
-MVIEW$_ADV_PARAMETERS
-MVIEW$_ADV_PLAN
-MVIEW$_ADV_PRETTY
-MVIEW$_ADV_ROLLUP
-MVIEW$_ADV_SQLDEPEND
-MVIEW$_ADV_TEMP
-MVIEW$_ADV_WORKLOAD
-OL$
-OL$HINTS
-OL$NODES
 ORDERS
 ORDERS_LOG
-PRODUCTS
-REDO_DB
-REDO_LOG
-SCHEDULER_JOB_ARGS_TBL
-SCHEDULER_PROGRAM_ARGS_TBL
-SQLPLUS_PRODUCT_PROFILE
 
-36 rows selected. 
+4 rows selected. 
 
 SQL> 
 SQL> PROMPT =====================================
@@ -511,89 +322,89 @@ TABLE_NAME
 --------------------------------------------------------------------------------------------------------------------------------
 CONSTRAINT_NAME                                                                                                                  C STATUS  
 -------------------------------------------------------------------------------------------------------------------------------- - --------
-CUSTOMERS                                                                                                                       
-SYS_C008841                                                                                                                     C ENABLED
+CUSTOMERS                                                                                                                        
+SYS_C008660                                                                                                                      C ENABLED 
 
-CUSTOMERS                                                                                                                       
-SYS_C008840                                                                                                                     C ENABLED
+CUSTOMERS                                                                                                                        
+SYS_C008659                                                                                                                      C ENABLED 
 
-CUSTOMERS                                                                                                                       
-PK_CUSTOMERS                                                                                                                    P ENABLED
+CUSTOMERS                                                                                                                        
+PK_CUSTOMERS                                                                                                                     P ENABLED 
 
-CUSTOMERS                                                                                                                       
-UQ_CUSTOMERS_PHONE                                                                                                              U ENABLED
+CUSTOMERS                                                                                                                        
+UQ_CUSTOMERS_PHONE                                                                                                               U ENABLED 
 
-MENUITEMS                                                                                                                       
-SYS_C008834                                                                                                                     C ENABLED
+MENUITEMS                                                                                                                        
+SYS_C008653                                                                                                                      C ENABLED 
 
-MENUITEMS                                                                                                                       
-CK_MENUITEMS_AVAILABLE                                                                                                          C ENABLED
+MENUITEMS                                                                                                                        
+CK_MENUITEMS_AVAILABLE                                                                                                           C ENABLED 
 
-MENUITEMS                                                                                                                       
-CK_MENUITEMS_PRICE                                                                                                              C ENABLED
+MENUITEMS                                                                                                                        
+CK_MENUITEMS_PRICE                                                                                                               C ENABLED 
 
-MENUITEMS                                                                                                                       
-SYS_C008836                                                                                                                     C ENABLED
+MENUITEMS                                                                                                                        
+SYS_C008655                                                                                                                      C ENABLED 
 
-MENUITEMS                                                                                                                       
-SYS_C008835                                                                                                                     C ENABLED
+MENUITEMS                                                                                                                        
+SYS_C008654                                                                                                                      C ENABLED 
 
-MENUITEMS                                                                                                                       
-SYS_C008833                                                                                                                     C ENABLED
+MENUITEMS                                                                                                                        
+SYS_C008652                                                                                                                      C ENABLED 
 
-MENUITEMS                                                                                                                       
-PK_MENUITEMS                                                                                                                    P ENABLED
+MENUITEMS                                                                                                                        
+PK_MENUITEMS                                                                                                                     P ENABLED 
 
-ORDERS                                                                                                                          
-CK_ORDERS_STATUS                                                                                                                C ENABLED
+ORDERS                                                                                                                           
+CK_ORDERS_STATUS                                                                                                                 C ENABLED 
 
-ORDERS                                                                                                                          
-CK_ORDERS_TOTAL                                                                                                                 C ENABLED
+ORDERS                                                                                                                           
+CK_ORDERS_TOTAL                                                                                                                  C ENABLED 
 
-ORDERS                                                                                                                          
-CK_ORDERS_QUANTITY                                                                                                              C ENABLED
+ORDERS                                                                                                                           
+CK_ORDERS_QUANTITY                                                                                                               C ENABLED 
 
-ORDERS                                                                                                                          
-SYS_C008849                                                                                                                     C ENABLED
+ORDERS                                                                                                                           
+SYS_C008668                                                                                                                      C ENABLED 
 
-ORDERS                                                                                                                          
-SYS_C008848                                                                                                                     C ENABLED
+ORDERS                                                                                                                           
+SYS_C008667                                                                                                                      C ENABLED 
 
-ORDERS                                                                                                                          
-SYS_C008847                                                                                                                     C ENABLED
+ORDERS                                                                                                                           
+SYS_C008666                                                                                                                      C ENABLED 
 
-ORDERS                                                                                                                          
-SYS_C008846                                                                                                                     C ENABLED
+ORDERS                                                                                                                           
+SYS_C008665                                                                                                                      C ENABLED 
 
-ORDERS                                                                                                                          
-SYS_C008844                                                                                                                     C ENABLED
+ORDERS                                                                                                                           
+SYS_C008663                                                                                                                      C ENABLED 
 
-ORDERS                                                                                                                          
-SYS_C008845                                                                                                                     C ENABLED
+ORDERS                                                                                                                           
+SYS_C008664                                                                                                                      C ENABLED 
 
-ORDERS                                                                                                                          
-PK_ORDERS                                                                                                                       P ENABLED
+ORDERS                                                                                                                           
+PK_ORDERS                                                                                                                        P ENABLED 
 
-ORDERS                                                                                                                          
-FK_ORDERS_CUSTOMERS                                                                                                             R ENABLED
+ORDERS                                                                                                                           
+FK_ORDERS_CUSTOMERS                                                                                                              R ENABLED 
 
-ORDERS                                                                                                                          
-FK_ORDERS_MENUITEMS                                                                                                             R ENABLED
+ORDERS                                                                                                                           
+FK_ORDERS_MENUITEMS                                                                                                              R ENABLED 
 
-ORDERS_LOG                                                                                                                      
-SYS_C008858                                                                                                                     C ENABLED
+ORDERS_LOG                                                                                                                       
+SYS_C008677                                                                                                                      C ENABLED 
 
-ORDERS_LOG                                                                                                                      
-CK_ORDERS_LOG_ACTION                                                                                                            C ENABLED
+ORDERS_LOG                                                                                                                       
+CK_ORDERS_LOG_ACTION                                                                                                             C ENABLED 
 
-ORDERS_LOG                                                                                                                      
-SYS_C008856                                                                                                                     C ENABLED
+ORDERS_LOG                                                                                                                       
+SYS_C008675                                                                                                                      C ENABLED 
 
-ORDERS_LOG                                                                                                                      
-SYS_C008857                                                                                                                     C ENABLED
+ORDERS_LOG                                                                                                                       
+SYS_C008676                                                                                                                      C ENABLED 
 
-ORDERS_LOG                                                                                                                      
-PK_ORDERS_LOG                                                                                                                   P ENABLED
+ORDERS_LOG                                                                                                                       
+PK_ORDERS_LOG                                                                                                                    P ENABLED 
 
 
 28 rows selected. 
@@ -612,14 +423,12 @@ SQL> SELECT sequence_name
 
 SEQUENCE_NAME                                                                                                                   
 --------------------------------------------------------------------------------------------------------------------------------
-MVIEW$_ADVSEQ_GENERIC
-MVIEW$_ADVSEQ_ID
 SEQ_CUSTOMERS
 SEQ_MENUITEMS
 SEQ_ORDERS
 SEQ_ORDERS_LOG
 
-6 rows selected. 
+4 rows selected. 
 
 SQL> 
 SQL> PROMPT =====================================
@@ -633,11 +442,11 @@ SQL> SELECT * FROM MenuItems;
 
     ITEMID NAME                                                                                                 CATEGORY                                                PRICE ISAVAILABLE
 ---------- ---------------------------------------------------------------------------------------------------- -------------------------------------------------- ---------- -----------
-         1 Classic Burger                                                                                      Burgers                                                  120           1
-         2 Cheese Burger                                                                                       Burgers                                                  145           1
-         3 Margherita Pizza                                                                                    Pizza                                                    180           1
-         4 Chicken Pizza                                                                                       Pizza                                                    220           1
-         5 Caesar Salad                                                                                        Salads                                                    95           0
+         1 Classic Burger                                                                                       Burgers                                                   120           1
+         2 Cheese Burger                                                                                        Burgers                                                   145           1
+         3 Margherita Pizza                                                                                     Pizza                                                     180           1
+         4 Chicken Pizza                                                                                        Pizza                                                     220           1
+         5 Caesar Salad                                                                                         Salads                                                     95           0
 
 5 rows selected. 
 
@@ -645,11 +454,11 @@ SQL> SELECT * FROM Customers;
 
 CUSTOMERID NAME                                                                                                 PHONE               
 ---------- ---------------------------------------------------------------------------------------------------- --------------------
-         1 Ahmed Hassan                                                                                        01000000001        
-         2 Mariam Ali                                                                                          01000000002        
-         3 Omar Samir                                                                                          01000000003        
-         4 Nour Khaled                                                                                         01000000004        
-         5 Youssef Adel                                                                                        01000000005        
+         1 Ahmed Hassan                                                                                         01000000001         
+         2 Mariam Ali                                                                                           01000000002         
+         3 Omar Samir                                                                                           01000000003         
+         4 Nour Khaled                                                                                          01000000004         
+         5 Youssef Adel                                                                                         01000000005         
 
 5 rows selected. 
 

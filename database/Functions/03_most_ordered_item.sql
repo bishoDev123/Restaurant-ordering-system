@@ -4,19 +4,31 @@ RETURN VARCHAR2
 AS
     v_item_name MenuItems.Name%TYPE;
 BEGIN
-    SELECT m.Name
+    SELECT ItemName
     INTO v_item_name
-    FROM MenuItems m, Orders o
-    WHERE m.ItemID = o.ItemID
-      AND o.Status <> 'CANCELLED'
-    GROUP BY m.ItemID, m.Name
-    HAVING SUM(o.Quantity) = (
-        SELECT MAX(SUM(Quantity))
-        FROM Orders
-        WHERE Status <> 'CANCELLED'
-        GROUP BY ItemID
-    );
+    FROM (
+        SELECT
+            m.Name AS ItemName,
+            m.ItemID,
+            SUM(o.Quantity) AS TotalQuantity,
+
+            ROW_NUMBER() OVER (
+                ORDER BY SUM(o.Quantity) DESC, m.ItemID ASC
+            ) AS rn
+
+        FROM MenuItems m
+        JOIN Orders o ON m.ItemID = o.ItemID
+
+        WHERE o.Status <> 'CANCELLED'
+
+        GROUP BY m.ItemID, m.Name
+    )
+    WHERE rn = 1;
 
     RETURN v_item_name;
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RETURN NULL;
 END;
 /

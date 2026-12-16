@@ -9,14 +9,14 @@ SET AUTOCOMMIT OFF;
 
 -- Display the target order before updating
 SELECT OrderID, ItemID, Quantity, Total, Status
-FROM BLOCKING_DEMO.Orders
+FROM User1.Orders
 WHERE OrderID = 100;
 
 -- Update Order 100
 -- This statement will wait because Session 1
 -- is holding a row-level lock on the same order
 
-UPDATE BLOCKING_DEMO.Orders
+UPDATE User1.Orders
 SET Quantity = 4,
     Total = 480
 WHERE OrderID = 100;

@@ -7,7 +7,7 @@
 SET AUTOCOMMIT OFF;
 
 -- Step 1: Lock MenuItem 1
-UPDATE BLOCKING_DEMO.MenuItems
+UPDATE User1.MenuItems
 SET Price = 125
 WHERE ItemID = 1;
 
@@ -21,7 +21,7 @@ PAUSE Press ENTER after Session 1 starts waiting...
 -- This statement will wait because Session 1
 
 -- is holding a lock on the same Order.
-UPDATE BLOCKING_DEMO.Orders
+UPDATE User1.Orders
 SET Quantity = 5,
     Total = 600
 WHERE OrderID = 100;

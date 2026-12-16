@@ -26,7 +26,7 @@ WHERE OWNER = 'USER1'
   AND GRANTEE IN ('USER1', 'USER2')
 ORDER BY GRANTEE, TABLE_NAME, PRIVILEGE;
 
-PROMPT === Current user's directly granted privileges (run as each user) ===
+PROMPT === Current users directly granted privileges (run as each user) ===
 SELECT USERNAME, PRIVILEGE, ADMIN_OPTION
 FROM USER_SYS_PRIVS
 ORDER BY PRIVILEGE;
